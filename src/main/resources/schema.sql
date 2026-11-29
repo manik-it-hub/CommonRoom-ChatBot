@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS messages (
+ id BIGSERIAL PRIMARY KEY,
+ room VARCHAR(40) NOT NULL,
+ author VARCHAR(40) NOT NULL,
+ body VARCHAR(1000) NOT NULL,
+ created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS room_messages ON messages(room,id);
